@@ -7,8 +7,16 @@ from weixin import ConvertWeixin
 from zhihu import ConvertZhihu
 
 
+def GetUrls(path):
+    with open(path) as f:
+        return f.read().splitlines()
+
+
 if __name__ == '__main__':
     output_root = os.path.dirname(os.path.abspath(__file__))
-    ConvertWeixin('https://mp.weixin.qq.com/s/IMrU6cmEYPf09SNuHqt0bw', output_root)
-    ConvertCsdn('https://blog.csdn.net/weixin_39804265/article/details/105127786', output_root)
-    ConvertZhihu('http://zhuanlan.zhihu.com/p/595999335', output_root)
+    for url in GetUrls('weixin/urls.txt'):
+        ConvertWeixin(url, output_root)
+    for url in GetUrls('csdn/urls.txt'):
+        ConvertCsdn(url, output_root)
+    for url in GetUrls('zhihu/urls.txt'):
+        ConvertZhihu(url, output_root)
