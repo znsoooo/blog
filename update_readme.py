@@ -48,7 +48,7 @@ def CollectArticles(site_dir):
                 continue
             file_path = os.path.join(root, file_name)
             created_time, title = ExtractArticleMeta(file_path)
-            rel_path = os.path.relpath(file_path, site_dir).replace(os.sep, '/')
+            rel_path = os.path.relpath(file_path, site_dir).replace(os.sep, '/').replace(' ', '%20')
             articles.append({
                 'created_time': created_time,
                 'title': title or os.path.splitext(file_name)[0],
