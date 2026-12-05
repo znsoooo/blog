@@ -87,7 +87,7 @@ def BuildReadmeContent(site_name, articles):
             lines.append(f'- [{article["title"]}]({article["rel_path"]})')
         lines.append('')
 
-    return '\n'.join(lines).rstrip() + '\n'
+    return '\n'.join(lines).rstrip() + '\n\n'
 
 
 def UpdateSiteReadme(site_dir, site_name):

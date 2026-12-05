@@ -287,6 +287,87 @@ def SaveImages(image_urls, image_dir, folder_name=''):
     return url_to_path
 
 
+# 网页代码语言标识 -> Markdown 通用语言标识。
+# 仅做标识符名称的标准化，不读取代码正文、绝不根据内容猜测语言。
+LANGUAGE_ALIASES = {
+    'py': 'python',
+    'python3': 'python',
+    'python': 'python',
+    'c': 'c',
+    'c++': 'cpp',
+    'cpp': 'cpp',
+    'cc': 'cpp',
+    'cxx': 'cpp',
+    'cs': 'csharp',
+    'csharp': 'csharp',
+    'sh': 'bash',
+    'shell': 'bash',
+    'bash': 'bash',
+    'zsh': 'bash',
+    'bat': 'bat',
+    'cmd': 'bat',
+    'js': 'javascript',
+    'javascript': 'javascript',
+    'ts': 'typescript',
+    'typescript': 'typescript',
+    'java': 'java',
+    'html': 'html',
+    'xml': 'xml',
+    'css': 'css',
+    'json': 'json',
+    'sql': 'sql',
+    'go': 'go',
+    'golang': 'go',
+    'rust': 'rust',
+    'rs': 'rust',
+    'php': 'php',
+    'ruby': 'ruby',
+    'swift': 'swift',
+    'kotlin': 'kotlin',
+    'md': 'markdown',
+    'markdown': 'markdown',
+    'yaml': 'yaml',
+    'yml': 'yaml',
+    'diff': 'diff',
+    'text': '',
+    'plaintext': '',
+    'none': '',
+}
+
+
+def NormalizeLanguage(raw_language):
+    """把网页原始语言标识标准化为通用标识。"""
+    if not raw_language:
+        return ''
+    language = str(raw_language).strip().lower()
+    return LANGUAGE_ALIASES.get(language, language)
+
+
+def ExtractCodeLanguage(pre_node):
+    """只依据网页标记提取代码块语言，绝不根据代码正文内容推导。
+
+    按优先级依次查找：
+    1. pre 标签自身 class 中的 language-xxx / lang-xxx；
+    2. pre 内部 code 标签 class 中的 language-xxx / lang-xxx（CSDN、知乎）；
+    3. pre 或 code 标签的 data-language 属性。
+    找不到时返回空串（例如微信公众号页面本身不带语言信息）。
+    """
+    code_node = pre_node.find('code')
+    for node in (pre_node, code_node):
+        if node is None:
+            continue
+        for css_class in node.get('class', []):
+            css_class = str(css_class)
+            if css_class.startswith('language-'):
+                return NormalizeLanguage(css_class[len('language-'):])
+            if css_class.startswith('lang-'):
+                return NormalizeLanguage(css_class[len('lang-'):])
+        data_language = node.get('data-language')
+        if data_language:
+            return NormalizeLanguage(data_language)
+    return ''
+
+
 def ExtractCodeText(code_node):
     """提取代码文本：兼容普通 pre、<br> 换行、CSDN 行号表格三种结构。"""
     # CSDN 结构：<ol class="hljs-ln"><li>行号 + .hljs-ln-code 内容</li>...</ol>
@@ -352,11 +433,7 @@ def _NodeToMarkdown(node, image_mapping):
     if tag_name == 'code' and not (node.parent and node.parent.name == 'pre'):
         return f'`{children_text}`'
     if tag_name == 'pre':
-        language = ''
-        for css_class in node.get('class', []):
-            if str(css_class).startswith('language-'):
-                language = str(css_class)[len('language-'):]
-                break
+        language = ExtractCodeLanguage(node)
         code_node = node.find('code') or node
         code_text = ExtractCodeText(code_node)
         return f'\n\n```{language}\n{code_text}\n```\n\n'
@@ -403,7 +480,7 @@ def NormalizeBlankLines(text):
         else:
             blank_count = 0
             result.append(line)
-    return '\n'.join(result).strip() + '\n'
+    return '\n'.join(result).strip() + '\n\n'
 
 
 def BuildMarkdown(article_data, body_markdown):
