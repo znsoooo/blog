@@ -38,7 +38,7 @@
 
 读取表格一般用这样的写法：
 
-```
+```python
 def ReadDocx(file):
     doc = docx.Document(file)
     data = []
@@ -55,7 +55,7 @@ def ReadDocx(file):
 
 有的时候，读取的表格有一些**离谱**，比如，当表格是这样子的时候： ![img_001](imgs/20211222_075213/img_001.png) 读取出来的结果却是：
 
-```
+```python
 >>> data
 [[['苹果', '苹果', '香蕉'],
   ['阿猫', '阿狗', '阿狗']]]
@@ -73,13 +73,13 @@ def ReadDocx(file):
 
 但是在绝境之中我发现了一个线索。在合并单元格中，获取第一行的内容：
 
-```
+```python
 row = table.rows[0].cells
 ```
 
 判断在表格中被合并的两个单元格，是否指向同一地址，返回结果是`True`：
 
-```
+```python
 >>> row[0] is row[1]
 True
 ```
@@ -92,7 +92,7 @@ True
 
 同样如果用`table.cell(r, c)`的方式进行访问：
 
-```
+```python
 >>> table.cell(0, 0) is table.cell(1, 1)
 False
 ```
@@ -105,7 +105,7 @@ False
 
 查看`row`的信息，输出结果为：
 
-```
+```python
 >>> row
 <docx.table._Row object at 0x00000000039FDF98>
 ```
@@ -114,7 +114,7 @@ False
 
 找到`docx.table`库的`_Row`类，找到对应的源代码：
 
-```
+```python
 class _Row(Parented):
 ...
     @property
@@ -124,7 +124,7 @@ class _Row(Parented):
 
 这里调用了一个`row_cells`方法，继续追踪，该方法出现在了`docx.table`的`Table`类中：
 
-```
+```python
 class Table(Parented):
 ...
     def row_cells(self, row_idx):
@@ -140,7 +140,7 @@ class Table(Parented):
 
 继续查找`_cells`值定义的位置，依然是在`Table`类中的一个受`@property`保护的方法返回值：
 
-```
+```python
 class Table(Parented):
 ...
     @property
@@ -174,7 +174,7 @@ class Table(Parented):
 
 获取所有**单元格列表**、**表宽度**、和**单元格数目**：
 
-```
+```python
 doc = docx.Document(file)
 for table in doc.tables:
     cells = table._cells
@@ -191,7 +191,7 @@ for table in doc.tables:
 
 参考代码：
 
-```
+```python
 for i, cell in enumerate(cells):
     if cell in cells[:i]: # 如果该单元格不是在表中第一次出现则跳过
         continue
@@ -208,7 +208,7 @@ for i, cell in enumerate(cells):
 
 行数也是已知的，那么获取到合并单元格的“合并”区域就很容易知道了：
 
-```
+```python
 if i != j:
     r1, c1 = divmod(i, cols) # 合并单元格区域的"起始"位置，同时也是左上角单元格的行列坐标
     r2, c2 = divmod(j, cols) # 合并单元格区域的"结束"位置，同时也是右下角单元格的行列信息
@@ -223,7 +223,7 @@ if i != j:
 
 根据需要，可以实现**纵向重复**、**横向重复**、**横向重复区域缩紧**，或组合的方式进行“合并”：
 
-```
+```python
 def MergeCell(data, merge, merge_x=True, merge_y=True, strip_x=False):
     data2 = []
     for sheet_data, sheet_merge in zip(data, merge):
@@ -246,7 +246,7 @@ def MergeCell(data, merge, merge_x=True, merge_y=True, strip_x=False):
 
 另外我前面提到多次的读取Excel的xlrd库，这个库的运行速度比pywin32要快很多，我常用的读取和清洗方法也分享一下：
 
-```
+```python
 def ReadExcel(file):
     # only ".xls" type contain merge_info
     xls = xlrd.open_workbook(file, formatting_info=True)
@@ -269,3 +269,4 @@ def ReadExcel(file):
 ```
 
 但是需要注意，xlrd库**只有读取xls格式**的Excel文件才有**合并单元格的信息**。若xlsx格式的表格也要读取合并单元格的信息，可以先将文件**转为xls的格式后再做读取**。
+

@@ -16,7 +16,7 @@
 
 然而git实际上提供了打包的命令：
 
-```
+```bash
 git bundle create FILE TAGS
 ```
 
@@ -28,7 +28,7 @@ git bundle create FILE TAGS
 
 还有更简单的办法，在环境变量路径下创建一个 “bundle.bat” 文件，内容如下：
 
-```
+```bash
 for /f %%i in ('cd') do git bundle create "%%~nxi.git" --all %1
 ```
 
@@ -44,7 +44,7 @@ for /f %%i in ('cd') do git bundle create "%%~nxi.git" --all %1
 
 例如克隆命令：
 
-```
+```bash
 git clone D:\repos\repo_name.git repo_name_new
 ```
 
@@ -56,7 +56,7 @@ git clone D:\repos\repo_name.git repo_name_new
 
 所以解决方法是创建一个空文件夹，然后在这个空文件夹内依次运行：
 
-```
+```bash
 git init
 git fetch D:\repos\repo_name.git
 git checkout FETCH_HEAD
@@ -71,13 +71,13 @@ git fetch D:\repos\repo_name.git *:*
 
 而如果一开始不是一个空仓库（不是从 git init 建立），需要先检出到脱离分支：
 
-```
+```bash
 git checkout --detach
 ```
 
 然后再做fetch覆写：
 
-```
+```bash
 git fetch D:\repos\repo_name.git *:*
 ```
 
@@ -85,7 +85,7 @@ git fetch D:\repos\repo_name.git *:*
 
 或者可以创建一个 “bundle-clone.bat” 文件，内容如下：
 
-```
+```bash
 :: bundle-clone.bat
 @echo off
 set REPO_PATH="%~f1"
@@ -99,13 +99,13 @@ git fetch %REPO_PATH% *:*
 
 然后可以快速克隆仓库：
 
-```
+```bash
 bundle-clone D:\repos\repo_name.git
 ```
 
 或者可以采用和 “bundle.bat” 反向的操作，创建一个 “unbundle.bat” 文件，内容如下：
 
-```
+```bash
 @echo off
 for %%i in (*.git) do set name=%%~nxi
 git init
@@ -141,7 +141,7 @@ remotes/origin/feature
 
 所以解决的方法是：
 
-```
+```bash
 :: 推送本地分支+标签
 git push URL *
 
@@ -166,7 +166,7 @@ git push URL refs/remotes/origin/*:refs/heads/* --tags
 
 1、从外网URL1克隆仓库和制作bundle文件：
 
-```
+```bash
 git clone URL1 REPO_NAME
 cd REPO_NAME
 git bundle create REPO_NAME.git --all
@@ -174,7 +174,7 @@ git bundle create REPO_NAME.git --all
 
 2、还原bundle文件和推送到内网仓库URL2：
 
-```
+```bash
 cd REPO_NAME
 git init
 git fetch REPO_NAME.git
@@ -185,8 +185,9 @@ git push URL2 refs/remotes/origin/*:refs/heads/* --tags
 
 或者可以创建一个 “push-origin.bat” 文件，在文件浏览器地址栏输入后快速启用（需要首先在内网服务器建立空项目）：
 
-```
+```bash
 @echo off
 set URL_BASE=http://192.168.1.100/repos
 for /f %%i in ('cd') do git push "%URL_BASE%/%%~nxi" refs/remotes/origin/*:refs/heads/* --tags
 ```
+

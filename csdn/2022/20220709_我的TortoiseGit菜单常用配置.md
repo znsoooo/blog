@@ -38,7 +38,7 @@
 
 如果希望导入我的方案，创建文本文档并编辑内容如下，然后将文件名改为`.reg`后缀，诸如`tgit.reg`，双击运行即可：
 
-```
+```bash
 Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\Software\TortoiseGit]
@@ -120,3 +120,4 @@ Windows Registry Editor Version 5.00
 其实TortoiseGit还提供了**临时一次**查看完整右键菜单的方法：
 
 按`Shift+右键`就可以查看到TortoiseGit的完整菜单。而不需要先在设置中打开菜单的配置，然后再重新右键一次。
+

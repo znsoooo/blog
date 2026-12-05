@@ -21,3 +21,4 @@
 官网提供了[VC16构建版本的二进制包](https://github.com/opencv/opencv/releases)，但是[没有给出GCC编译的版本](https://www.zhihu.com/question/380525785)。所以如果使用MinGW进行构建，那就只能从源码开始构建了。
 
 但是如果你愿意用MSVC的话，那就可以跳过编译的步骤（当然也可以不跳过），直接使用二进制文件，进行后面的软件设计：
+

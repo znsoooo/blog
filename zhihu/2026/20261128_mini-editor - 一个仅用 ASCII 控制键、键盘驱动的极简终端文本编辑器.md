@@ -190,3 +190,4 @@ bind ^G  gotoline     all
 项目地址：[https://github.com/znsoooo/mini-editor](https://link.zhihu.com/?target=https%3A//github.com/znsoooo/mini-editor)
 
 我觉得还是挺好玩的。
+

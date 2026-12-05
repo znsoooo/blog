@@ -42,7 +42,7 @@
 
 ### 3、实现代码
 
-```
+```python
 import os
 import cv2
 import numpy as np
@@ -143,7 +143,7 @@ if __name__ == '__main__':
 
 **拼合字幕图片：**
 
-```
+```python
 import glob
 import cv2
 import numpy as np
@@ -172,3 +172,4 @@ if __name__ == '__main__':
 **最终图片效果：**
 
 ![img_004](imgs/20240405_180017/img_004.jpg)
+

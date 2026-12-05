@@ -28,7 +28,7 @@
 
 Talk is cheap, show the code。代码自带展示界面，直接运行即可测试效果：
 
-```
+```python
 import tkinter
 from threading import Thread
 
@@ -77,7 +77,7 @@ top.mainloop()
 
 **如果监控器只需要初始化启动和最后的退出**，不需要多次停止和重启，Monitor类还可以写得再简单一点， 当然，对应的“开始线程”控制函数也要对应删除：
 
-```
+```python
 class Monitor:
     def __init__(self, func):
         self.func = func
@@ -100,3 +100,4 @@ class Monitor:
         pynput.keyboard.Listener.stop(self.kl)
         pynput.mouse.Listener.stop(self.ml)
 ```
+

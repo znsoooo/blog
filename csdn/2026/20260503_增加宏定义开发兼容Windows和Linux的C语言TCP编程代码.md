@@ -20,7 +20,7 @@
 
 ## 2、代码示例
 
-```
+```cpp
 // localsend.cpp
 
 #include <iostream>
@@ -230,31 +230,31 @@ int main(int argc, char* argv[]) {
 
 Windows编译：
 
-```
+```bash
 g++ localsend.cpp -o localsend.exe -lws2_32
 ```
 
 Linux编译：
 
-```
+```bash
 g++ localsend.cpp -o localsend.exe
 ```
 
 启动服务器：
 
-```
+```bash
 localsend.exe
 ```
 
 启动客户端：
 
-```
+```bash
 localsend.exe IP
 ```
 
 如果在同一台电脑上进行测试，可以将 `IP` 修改为 `127.0.0.1`，实现自己发给自己的效果。也就是：
 
-```
+```bash
 localsend.exe 127.0.0.1
 ```
 
@@ -262,7 +262,7 @@ localsend.exe 127.0.0.1
 
 ## 4、实现原理
 
-```
+```cpp
 // 1.类型替换：Windows的SOCKET是指针/句柄类型，Linux下是int
 #define SOCKET int
 
@@ -292,3 +292,4 @@ typedef struct { } WSADATA;
 本代码应用在了一个我写的**局域网收发文件**的工具软件**localsend**中，本文将其中兼容Windows/Linux的TCP编程部分代码提炼总结了一下，分享给大家交流学习。
 
 如果对完整项目感兴趣，欢迎Star原项目：[https://github.com/znsoooo/localsend](https://github.com/znsoooo/localsend)
+

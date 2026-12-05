@@ -16,7 +16,7 @@ Linux系统自带Python 3.4版本，以后遇到需要单独安装的情况再�
 
 #### 安装pip3
 
-```
+```bash
 # wget https://bootstrap.pypa.io/get-pip.py
 wget https://bootstrap.pypa.io/pip/3.4/get-pip.py
 python3 get-pip.py
@@ -25,7 +25,7 @@ pip -V # check version
 
 #### 安装pyftpdlib库
 
-```
+```bash
 pip install pyftpdlib
 ```
 
@@ -35,7 +35,7 @@ pip install pyftpdlib
 
 Windows资源管理器内置的ftp访问功能使用`gbk`编码，需要将`pyftpdlib`库中的`filesystems.py`和`handlers.py`文件所有位置出现的`'utf8'`全都替换为`'gbk'`，否则中文会出现乱码：
 
-```
+```python
 import os
 import pyftpdlib
 root = os.path.dirname(pyftpdlib.__file__)
@@ -54,7 +54,7 @@ for file in ['filesystems.py', 'handlers.py']:
 
 另有2处：
 
-```
+```python
 class FTPHandler(AsyncChat):
 ...
     def decode(self, bytes):
@@ -63,7 +63,7 @@ class FTPHandler(AsyncChat):
 
 此处经测试，如不修改则文件无法上传下载。
 
-```
+```python
 class FTPHandler(AsyncChat):
 ...
     def push(self, s):
@@ -78,7 +78,7 @@ class FTPHandler(AsyncChat):
 
 详细参数含义见附录：
 
-```
+```bash
 python3 -m pyftpdlib -p 21 -w -d /media/image
 ```
 
@@ -86,7 +86,7 @@ python3 -m pyftpdlib -p 21 -w -d /media/image
 
 打开`Windows explorer`，在路径输入：
 
-```
+```bash
 ftp://192.168.1.xxx/
 ```
 
@@ -94,7 +94,7 @@ ftp://192.168.1.xxx/
 
 打开`/etc/rc.local`，在最后的`exit 0`之前添加：
 
-```
+```bash
 export LC_ALL="C.UTF-8"
 python3 -m pyftpdlib -p 21 -w -d /media/image &
 ```
@@ -107,7 +107,7 @@ python3 -m pyftpdlib -p 21 -w -d /media/image &
 
 ### pyftpdlib帮助文档
 
-```
+```bash
 Usage: python -m pyftpdlib [options]
 
 Start a stand alone anonymous FTP server.
@@ -157,3 +157,4 @@ Options:
 - Pyftpdlib中文件乱码：[https://blog.csdn.net/iteye_13695/article/details/82681602](https://blog.csdn.net/iteye_13695/article/details/82681602)
 - 设置locale解决在bash输入中文会报错：[https://www.jianshu.com/p/a7c9ad0ebb01](https://www.jianshu.com/p/a7c9ad0ebb01)
 - Linux设置开机自启动：[https://www.cnblogs.com/ssooking/p/6094740.html](https://www.cnblogs.com/ssooking/p/6094740.html)
+

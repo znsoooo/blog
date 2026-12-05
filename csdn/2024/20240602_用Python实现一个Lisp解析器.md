@@ -12,7 +12,7 @@
 
 Talk is cheap, show the code:
 
-```
+```python
 # lisp.py
 
 import re
@@ -88,7 +88,7 @@ def ParseLisp(text):
 
 ### 二、用法参考
 
-```
+```python
 import lisp
 
 text = '''
@@ -138,3 +138,4 @@ for status in root['status']:
 如果以后有更新，最新版在这里记录：
 
 [https://github.com/znsoooo/lisp-parser](https://github.com/znsoooo/lisp-parser)
+

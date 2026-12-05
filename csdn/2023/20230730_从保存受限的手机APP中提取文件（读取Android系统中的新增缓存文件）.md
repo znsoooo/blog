@@ -16,7 +16,7 @@
 
 然后新建一个脚本，运行如下代码：
 
-```
+```python
 import os, time
 
 MIN_DATE = time.localtime()[:3]
@@ -58,3 +58,4 @@ print('Total:', len(result))
 比方说翎信，在APP内提示无法保存文件，但是在缓存目录中可以找到加载过的文件：
 
 > ~/Android/data/com.htkx.wxwork/files/tencent/LocalWeixinWork/com.htkx.wxwork/filecache/
+

@@ -26,7 +26,7 @@
 
 工程根目录下直接新建`confirm.py`文件，编辑内容如下：
 
-```
+```python
 import re
 import sys
 import subprocess
@@ -84,7 +84,7 @@ TortoiseGit钩子可以在 `TortoiseGit设置 - Hook脚本` 中添加 `Start Com
 
 也可以在工程根目录下直接新建`.tgitconfig`文件，编辑内容如下：
 
-```
+```bash
 [hook "startcommit"]
     cmdline = python confirm.py
     wait = true
@@ -108,3 +108,4 @@ TortoiseGit钩子可以在 `TortoiseGit设置 - Hook脚本` 中添加 `Start Com
 **运行效果：**
 
 ![img_003](imgs/20230102_142000/img_003.jpg)![img_004](imgs/20230102_142000/img_004.jpg)
+

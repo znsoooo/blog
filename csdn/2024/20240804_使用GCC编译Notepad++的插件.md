@@ -20,13 +20,13 @@ Notepad++的本体[1](#fn1)是支持使用MSVC和GCC编译的[2](#fn2)，但是N
 
 在 `StaticDialog.cpp` 文件中，找到这一行：
 
-```
+```cpp
 std::wstring errorMsg(_T(""));
 ```
 
 可能 MSVC 和 GCC-8.1.0 存在语法不兼容，此处改为：
 
-```
+```cpp
 std::wstring errorMsg(TEXT(""));
 ```
 
@@ -34,7 +34,7 @@ std::wstring errorMsg(TEXT(""));
 
 编译32位：
 
-```
+```bash
 windres -F pe-i386 NppPluginDemo.rc -o NppPluginDemo.o
 windres -F pe-i386 DockingFeature/goLine.rc -o goLine.o
 g++ *.o *.cpp DockingFeature/*.cpp -DUNICODE -o NppPluginDemo.dll ^
@@ -43,7 +43,7 @@ g++ *.o *.cpp DockingFeature/*.cpp -DUNICODE -o NppPluginDemo.dll ^
 
 编译64位：
 
-```
+```bash
 windres NppPluginDemo.rc -o NppPluginDemo.o
 windres DockingFeature/goLine.rc -o goLine.o
 g++ *.o *.cpp DockingFeature/*.cpp -DUNICODE -o NppPluginDemo.dll ^
@@ -72,3 +72,4 @@ g++ *.o *.cpp DockingFeature/*.cpp -DUNICODE -o NppPluginDemo.dll ^
 - [https://github.com/npp-plugins/plugindemo](https://github.com/npp-plugins/plugindemo) [↩︎](#fnref4)
 - [https://sourceforge.net/projects/mingw-w64/files](https://sourceforge.net/projects/mingw-w64/files) [↩︎](#fnref5)
 - [https://learn.microsoft.com/zh-cn/windows/win32/api/shlwapi](https://learn.microsoft.com/zh-cn/windows/win32/api/shlwapi) [↩︎](#fnref6)
+

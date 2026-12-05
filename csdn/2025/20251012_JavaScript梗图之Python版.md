@@ -50,7 +50,7 @@
 
 参考代码：
 
-```
+```python
 import cv2
 import numpy as np
 
@@ -156,7 +156,7 @@ if __name__ == '__main__':
 
 顺便，JavaScript的代码我也重写了一遍：
 
-```
+```javascript
 function MakeList() {
     return [
         null,
@@ -223,7 +223,7 @@ console.log(table);
 
 然而如果按照Python的思路调整顺序，也就是去除相同的元素，将数组、字符串、和数字类分别聚类放到一起，可以将 `MakeList()` 的部分修改为：
 
-```
+```javascript
 function MakeList() {
     return [
         null,
@@ -261,3 +261,4 @@ function MakeList() {
 剩余的部分。。依然是一坨。
 
 ![img_007](imgs/20251012_123455/img_007.png)
+

@@ -58,8 +58,6 @@ Typora和VNote启动速度对比
 
 ![img_005](imgs/20241214_190400/img_005.jpg)
 
-02:20
-
 13款Markdown阅读器启动速对比
 
 **汇总结论：**
@@ -87,3 +85,4 @@ Cmd、Inkdrop、Laverna、MarkdownPad2、Notable、Obsidian、Simplenote。
 [Typora-0.9.98](https://link.zhihu.com/?target=https%3A//typoraio.cn/windows/dev_release.html)（最后的免费版，但是里面的下载链接似乎已经失效）
 
 [Typora-1.9.5](https://link.zhihu.com/?target=https%3A//typoraio.cn/releases/all)（最新更新版）
+

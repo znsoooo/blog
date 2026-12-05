@@ -14,7 +14,7 @@
 
 很快，我查到了网上“修改Excel内容但保留格式”的方法，大概是需要用到另**一个辅助的库xlutils**，并为**formatting_info参数配置为True**，代码大概是这样的：
 
-```
+```python
 import xlrd
 import xlwt
 from xlutils.copy import copy
@@ -34,13 +34,13 @@ wb.save('save.xls')
 
 于是继续查找，发现**xlwt.Worksheet（工作表）对象的write函数的用法参数说明**为：
 
-```
+```python
 write(r, c, label='', style=<xlwt.Style.XFStyle object at 0x0186A530>)
 ```
 
 网上找到的教程也有说明，只要**配置xlwt库的XFStyle类**，并为write函数的第4个参数赋值，就可以为新写入的单元格设置单元格格式了。代码类似于这样，这段代码实现了对RC位置的单元格设置了**20号宋体、上下水平居中、四边边框**：
 
-```
+```python
 style = xlwt.XFStyle()
 style.font.height = 400
 style.font.name = '宋体'
@@ -84,7 +84,7 @@ sheet.write(r, c, 'R%sC%s'%(r+1, c+1), style)
 
 于是我撑住头皮，开始爬**xlutils库**的代码，**xlutils.copy库**的内容很干净，代码只有这些：
 
-```
+```python
 from xlutils.filter import process,XLRDReader,XLWTWriter
 
 def copy(wb):
@@ -100,7 +100,7 @@ def copy(wb):
 
 按照关键词搜索，果然找了一系列的判断和转换，代码段大概是这样的：
 
-```
+```python
 for rdxf in rdbook.xf_list:
     wtxf = xlwt.Style.XFStyle()
 
@@ -115,7 +115,7 @@ for rdxf in rdbook.xf_list:
 
 再看看**xlutils.copy库**里的内容，找到对应的定义：
 
-```
+```python
 class XLWTWriter(BaseWriter):
     def __init__(self):
         self.output = []
@@ -130,7 +130,7 @@ class XLWTWriter(BaseWriter):
 
 接着找相关定义，可以看到这样一段：
 
-```
+```python
 ...
 self.wtbook = xlwt.Workbook(style_compression=2)
 self.wtbook.dates_1904 = rdbook.datemode
@@ -143,7 +143,7 @@ self.style_list = []
 
 于是我又灵机一动，“copy”函数虽然是已经封装好的，但是我也可以把它拆开，就比方说这样：
 
-```
+```python
 from xlutils.filter import process, XLRDReader, XLWTWriter
 
 rb = xlrd.open_workbook('open.xls', formatting_info=True)
@@ -154,7 +154,7 @@ wb = w.output[0][1]
 
 **w是一个XLWTWriter类的对象，而XLWTWriter继承于BaseWriter**，BaseWriter有style_list属性。那么我尝试**访问其style_list属性**，也就是“w.style_list”，并按照之前猜想的方法，**将sheet.cell_xf_index函数获取到的每个单元格的对应数字，认为是“w.style_list”列表中的查询单元格样式的序列号**，写入程序：
 
-```
+```python
 style_list = w.style_list
 sheet2 = wb.get_sheet(0)
 style = style_list[sheet.cell_xf_index(r, c)]
@@ -171,7 +171,7 @@ sheet2.write(r, c, sheet.cell_xf_index(r, c), style)
 
 代码可以实现用xlrd打开Excel后，**用xlwt写入单元格内容，而不修改单元格的格式**（如果要修改部分原始单元格的格式也可以，只要修改获取到的style的部分属性就可以）
 
-```
+```python
 import xlrd
 from xlutils.filter import process, XLRDReader, XLWTWriter
 
@@ -192,3 +192,4 @@ for n, sheet in enumerate(rb.sheets()):
 
 wb.save('save.xls')
 ```
+

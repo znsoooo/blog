@@ -29,7 +29,7 @@ Python的生成器和一般的C语言函数的区别在于，生成器的结果�
 
 **一个简单的Python生成器：**
 
-```
+```python
 def MyIter(n):
     for i in range(n):
         if 2 <= i <= 5:
@@ -49,7 +49,7 @@ for num in MyIter(10):
 
 **现代C++语言也提供了类似于Python迭代器的写法：**
 
-```
+```cpp
 std::vector<int> nums = { 1, 2, 3, 4, 5};
 for (auto num : nums) {
     std::cout << num << std::endl;
@@ -58,7 +58,7 @@ for (auto num : nums) {
 
 **如果是自己实现的迭代器，可以写成：**
 
-```
+```cpp
 for (auto num : MyIter(10)) {
     std::cout << num << std::endl;
 }
@@ -66,7 +66,7 @@ for (auto num : MyIter(10)) {
 
 **而这种写法等价于：**
 
-```
+```cpp
 auto nums = MyIter(10);
 for (auto it = nums.begin(); it != nums.end(); ++it) {
     auto num = *it;
@@ -78,7 +78,7 @@ for (auto it = nums.begin(); it != nums.end(); ++it) {
 
 **然后 `for` 循环又可以再次等效变换为：**
 
-```
+```cpp
 auto nums = MyIter(10);
 auto it = nums.begin()
 while (it != nums.end()) {
@@ -114,7 +114,7 @@ while (it != nums.end()) {
 
 **对于目标实现的生成器函数（伪代码）：**
 
-```
+```cpp
 void MyIter(int num) {
     for (int idx = 0; idx < num; idx++) {
         if (2 <= idx && idx <= 5) {
@@ -126,7 +126,7 @@ void MyIter(int num) {
 
 **可以用C++的类对象实现：**
 
-```
+```cpp
 class MyIter {
 private:
     // 状态参数
@@ -184,7 +184,7 @@ public:
 
 **函数调用：**
 
-```
+```cpp
 int main() {
     for (auto num : MyIter(10)) {
         std::cout << num << " ";
@@ -236,7 +236,7 @@ int main() {
 
 **大致的形式可能是：**
 
-```
+```c
 for (MyIter* it = MyIter_init(10); !it->finished; MyIter_next(it)) {
     int num = it->result;
     printf("Result: %d\n", num);
@@ -246,3 +246,4 @@ for (MyIter* it = MyIter_init(10); !it->finished; MyIter_next(it)) {
 唯一需要注意的事情，是可能需要自己清理内存。
 
 具体怎么实现可留给读者作为课后习题。
+

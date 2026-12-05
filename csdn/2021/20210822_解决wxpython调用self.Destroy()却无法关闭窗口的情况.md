@@ -36,7 +36,7 @@
 
 ## 示例代码：
 
-```
+```python
 import wx
 import wx.adv
 
@@ -78,3 +78,4 @@ if __name__ == '__main__':
     app.MainLoop()
     print('end')
 ```
+

@@ -16,7 +16,7 @@
 
 写一个简单的wxPython程序：
 
-```
+```python
 # demo.py
 
 import wx
@@ -25,3 +25,4 @@ app = wx.App()
 frame = wx.Frame(None, -1, 'Test Window')
 frame.Center
 ```
+

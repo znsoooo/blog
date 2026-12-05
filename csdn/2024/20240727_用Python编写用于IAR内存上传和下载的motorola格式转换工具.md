@@ -64,7 +64,7 @@ S7 05 00000000 FA
 
 最后的程序、和测试例子：
 
-```
+```python
 import lsx
 import struct
 import binascii
@@ -95,3 +95,4 @@ if __name__ == '__main__':
     hex2bin('motorola.hex')
     bin2hex('motorola.bin', 0x0C8A5000)
 ```
+

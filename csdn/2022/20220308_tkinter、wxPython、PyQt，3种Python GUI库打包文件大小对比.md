@@ -14,7 +14,7 @@ tkinter、wxPython、PyQt，这是3种最常见的Python GUI库，其中tkinter�
 
 ### 安装依赖库
 
-```
+```bash
 pip install wxpython==4.0.0
 pip install pyqt5==5.12
 pip install pyinstaller
@@ -24,14 +24,14 @@ pip install pyinstaller
 
 #### gui_tk.py
 
-```
+```python
 import tkinter as tk
 tk.Tk().mainloop()
 ```
 
 #### gui_wx.py
 
-```
+```python
 import wx
 app = wx.App()
 wx.Frame(None).Show()
@@ -42,7 +42,7 @@ app.MainLoop()
 
 这是网上参考的代码，不知道是不是最简的，如有更简单的打包方式可以留言。
 
-```
+```python
 import sys
 from PyQt5 import QtCore, QtGui, QtWidgets
 
@@ -57,7 +57,7 @@ if __name__ == "__main__":
 
 使用`pyinstaller`进行打包，其中`-Fw`参数表示打包**单一文件不显示控制台**模式：
 
-```
+```bash
 pyinstaller -Fw gui_tk.py
 pyinstaller -Fw gui_wx.py
 pyinstaller -Fw gui_qt.py
@@ -84,3 +84,4 @@ PyQt5 | gui_qt.exe | 33.2MB |
 其中的`wxPython-demo-xxx.tar.gz`和`wxPython-docs-xxx.tar.gz`便是演示例子和文档。
 
 其中例程打开是这个样子的： ![img_002](imgs/20220308_214815/img_002.png) **这个演示例子本身也是用wxPython编写的**，这种界面复杂程度符合你的使用需求吗？PyQt也许也可以达到，只不过打包文件会大很多。如果想用tkinter。。还是放弃吧。
+

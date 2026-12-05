@@ -83,7 +83,7 @@
 
 - 测试被运行的Python文件 `main.py`
 
-```
+```python
 import wx
 
 app = wx.App()
@@ -93,7 +93,7 @@ app.MainLoop()
 
 - 主程序 `main.c`
 
-```
+```c
 #include <windows.h>
 
 int main()
@@ -105,13 +105,13 @@ int main()
 
 - 图标 `icon.ico` 和资源文件 `icon.rc`
 
-```
+```bash
 101 ICON "icon.ico"
 ```
 
 - 编译批处理文件 `dist.bat`
 
-```
+```bash
 @echo off
 windres icon.rc -o icon.o
 gcc main.c icon.o -o main.exe -mwindows -s
@@ -128,3 +128,4 @@ pause
 运行效果：
 
 ![img_001](imgs/20230603_105857/img_001.gif)
+

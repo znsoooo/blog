@@ -24,13 +24,13 @@
 
 如果使用PyInstaller打包Python程序，需要包含资源文件，需要在打包命令中添加 `--add-data` 参数，例如：
 
-```
+```bash
 pyinstaller main.py --add-data="resource.jpg;."
 ```
 
 但为了在py脚本和exe程序中能够兼容运行代码，网上一般给出的[解决方案](https://blog.csdn.net/u011746586/article/details/105454262)是这样的：
 
-```
+```python
 import os
 import sys
 
@@ -43,7 +43,7 @@ if hasattr(sys, '_MEIPASS'):
 
 最近我发现有一个更优雅的解决方案：
 
-```
+```python
 resource_path = __file__ + '/../resource.jpg'
 ```
 
@@ -53,7 +53,7 @@ resource_path = __file__ + '/../resource.jpg'
 
 如果直接写一个路径，例如：
 
-```
+```python
 history_path = 'history.txt'
 ```
 
@@ -63,7 +63,7 @@ history_path = 'history.txt'
 
 但我发现一种优雅的写法可以是：
 
-```
+```python
 history_path = sys.argv[0] + '/../history.txt'
 ```
 
@@ -77,7 +77,7 @@ history_path = sys.argv[0] + '/../history.txt'
 
 还得在外面套一层，解算出真实路径：
 
-```
+```python
 resource_path = os.path.realpath(__file__ + '/../resource.jpg')
 ```
 
@@ -96,3 +96,4 @@ sys.path[0] | <程序目录> | <程序目录>\base_library.zip | <临时目录>\
 sys.executable | <Python安装目录>\python.exe | <程序目录>\main.exe | <程序目录>\main.exe |
 
 注：当在程序文件夹内启动程序时， `<工作目录>` 和 `<程序目录>` 是同一位置。
+

@@ -54,7 +54,7 @@ Python有内建的GUI库，可以使用`tkinter`编写简单的界面。好处�
 
 首先是解决**消息提示框**，实现调用`user32.dll`中的**Windows API**：
 
-```
+```python
 import ctypes
 messagebox = lambda info, title='Message', style=0: ctypes.windll.user32.MessageBoxW(0, str(info), str(title), style)
 messagebox('Hello world!')
@@ -66,7 +66,7 @@ messagebox('Hello world!')
 
 然后我在网上看到了一段神奇的程序调用方法[2](#fn2)，使用`ctypes`库实现**选择文件路径对话框**。经过简化修改为：
 
-```
+```python
 import ctypes
 from ctypes.wintypes import DWORD, WORD, LPARAM, LPVOID, HWND, HINSTANCE
 
@@ -143,7 +143,7 @@ if __name__ == '__main__':
 
 以及**选择文件夹路径对话框**[3](#fn3)，其中`SHBrowseForFolder`函数的返回值`pidl`是指针，在32位和64位操作系统之间有兼容性问题[4](#fn4)，需要设置成为`LPVOID`类型做兼容性修改：
 
-```
+```python
 import ctypes
 from ctypes.wintypes import LPSTR, LPCSTR, LPARAM, LPVOID, HWND
 
@@ -231,3 +231,4 @@ PyQt5 | 34016 KB |
 - [ProjectExist - EasyDialogsWin.py](https://github.com/Nolanlemahn/ProjectExist/blob/master/game/EasyDialogsWin.py) [↩︎](#fnref5)
 - [弹出文件选择对话框（支持多选）](https://blog.csdn.net/wwkaven/article/details/36623807) [↩︎](#fnref6)
 - [issue 32745: ctypes string pointer fields should accept embedded null characters](https://bugs.python.org/issue32745) [↩︎](#fnref7)
+

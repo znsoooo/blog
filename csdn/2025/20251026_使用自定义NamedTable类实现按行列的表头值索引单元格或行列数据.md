@@ -12,7 +12,7 @@
 
 自定义 `NamedTable` 类：
 
-```
+```python
 class NamedTable(list):
     def __getitem__(self, key):
         if isinstance(key, str):
@@ -41,7 +41,7 @@ class NamedTable(list):
 
 以及测试代码：
 
-```
+```python
 data = [
     ['Name', 'Age', 'City', 'Salary'],
     ['Alice', 25, 'Beijing', 8000],
@@ -91,3 +91,4 @@ print(~table[:2, :2])
 其中代码中我并没有进行一些类型（如传参类型）或条件（如索引越界）检查，而是尽量利用Python自身的报错机制，当传入无法处理的索引规则时会自动产生报错。
 
 我考虑了一下要不要同时实现 `__setitem__` 方法，但是我暂时没有这个需求，等以后有需求的时候再做补充吧（懒。
+

@@ -14,7 +14,7 @@ Python/Java中的namespace概念设计是差不多的，C++则略有不同。
 
 这是一段C++的代码：
 
-```
+```cpp
 #include <stdio.h>
 #include <string>
 #include <iostream>
@@ -46,7 +46,7 @@ int main() {
 
 如果用Python来实现则是：
 
-```
+```python
 def bar(text):
     print("public:", text)
 
@@ -68,3 +68,4 @@ if __name__ == "__main__":
 但是C++则不能通过函数写法看出函数来自于哪里。而且调用类方法竟然有3种写法？？
 
 另外容我再吐槽一句，C++的双冒号表示namespace实在是太难看了，我估计委员会将来早晚会支持Python这样点调用的方法。
+

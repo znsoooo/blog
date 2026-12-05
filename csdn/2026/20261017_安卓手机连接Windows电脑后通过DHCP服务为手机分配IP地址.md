@@ -49,7 +49,7 @@ OpenDHCPServer.exe
 
 以本机IP为192.168.1.2为例，第一个插入的设备会被分配为192.168.1.100，如有其它使用环境可以自行修改。
 
-```
+```perl
 [Global]
 ServerName=PC-DHCP
 SaveDebugLog=1
@@ -71,3 +71,4 @@ BroadcastAddress=192.168.1.255
 ```
 
 我也不知道这些内容可不可以进一步简化，这个是AI给的，总之能用，我就不深究了。
+

@@ -18,7 +18,7 @@
 
 ### 话不多说，直接上代码：
 
-```
+```bash
 # 安装工具链，如果已装完请跳过
 sudo apt-get install -y gcc g++ make cmake zlib1g zlib1g-dev libbz2-dev libsqlite3-dev libssl-dev libxslt1-dev libffi-dev unzip pciutils net-tools libncursesw5-dev
 
@@ -51,3 +51,4 @@ source ~/.bashrc
 ### 然后就可以运行了：
 
 ![img_001](imgs/20240104_211335/img_001.png)
+

@@ -34,7 +34,7 @@
 
 首先写一个wxPython程序，嗯。。非常简单：
 
-```
+```python
 # demo.py
 
 import wx
@@ -50,7 +50,7 @@ app.MainLoop()
 
 然后运行批处理文件开始打包：
 
-```
+```bash
 @echo off
 
 set install=-m pip install
@@ -130,3 +130,4 @@ wx\py | 3.6 | 3.7 | 3.8 |4.0.0 | 11.00 MB | - | - |
 - 在相同的Python版本之间，64位Python比32位Python打包文件体积更大。
 - 在不同的Python版本之间，Python-3.7 版本打包的文件体积最小，其次是 Python-3.8，最后是 Python-3.6。
 - 最早支持 Python-3.7 的版本是 wxPython-4.0.2，所以用 Python-3.7+wxPython-4.0.2 会得到的文件体积最小。
+

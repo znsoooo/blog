@@ -34,7 +34,7 @@ Git的客户端钩子只影响它们所在的本地仓库。客户端挂钩主�
 
 打开`~\.git\hooks`目录，创建`post-commit`文件（注意没有后缀名），内容如下：
 
-```
+```python
 #!/usr/bin/env python
 
 import os
@@ -71,7 +71,7 @@ if not at2 == at1 == ct1:
 
 如果只是希望**提交日期**和**作者日期**对齐的话，可以不用调用Python，用git自身支持的bash就可以完成：
 
-```
+```bash
 #!/bin/sh
 export GIT_COMMITTER_DATE=$(git log -1 --format=%at)
 if [ $GIT_COMMITTER_DATE != $(git log -1 --format=%ct) ]; then
@@ -83,7 +83,7 @@ fi
 
 或者还可以用数组赋值的方法：
 
-```
+```bash
 #!/bin/sh
 t=($(git log -1 --format="%at %ct"))
 if [ ${t[0]} != ${t[1]} ]; then
@@ -100,3 +100,4 @@ fi
 - [基于Python开发pre-commit hook达到对Git提交时间的控制](https://blog.csdn.net/rowanhaoa/article/details/52818637) [↩︎](#fnref1)
 - [为什么git AuthorDate与CommitDate不同？](https://cloud.tencent.com/developer/ask/85185) [↩︎](#fnref2)
 - [GitHook工具介绍及使用](https://www.cnblogs.com/jiaoshou/p/12222665.html) [↩︎](#fnref3)
+
