@@ -2,9 +2,9 @@
 
 > 原文链接：http://zhuanlan.zhihu.com/p/595999335
 >
-> 创建时间：未知
+> 创建时间：2023-01-02 14:20
 >
-> 修改时间：未知
+> 修改时间：2023-01-02 14:23
 
 ---
 
@@ -80,7 +80,7 @@ top.mainloop()
 
 TortoiseGit钩子可以在 `TortoiseGit设置 - Hook脚本` 中添加 `Start Commit Hook` 类型的钩子：
 
-![img_001](imgs/img_001.jpg)
+![img_001](imgs/20230102_142000/img_001.jpg)
 
 也可以在工程根目录下直接新建`.tgitconfig`文件，编辑内容如下：
 
@@ -103,8 +103,8 @@ TortoiseGit钩子可以在 `TortoiseGit设置 - Hook脚本` 中添加 `Start Com
 
 第一次运行时会提示**是否执行Hook脚本**，点击**运行**并选择**对此脚本不再询问**即可：
 
-![img_002](imgs/img_002.jpg)
+![img_002](imgs/20230102_142000/img_002.jpg)
 
 **运行效果：**
 
-![img_003](imgs/img_003.jpg)![img_004](imgs/img_004.jpg)
+![img_003](imgs/20230102_142000/img_003.jpg)![img_004](imgs/20230102_142000/img_004.jpg)
